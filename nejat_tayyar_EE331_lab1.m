@@ -1,0 +1,105 @@
+R=1000;
+t=0:0.0001:0.005;
+v1_amp=1;
+v2_amp=0.5;
+f1=1000;
+f2=2000;
+%task 1
+fig1=figure;
+figure(fig1);
+y1=v1_amp*(sin(f1*2*pi*t));
+y2=v2_amp*(sin(f2*2*pi*t));
+plot(t,y1, 'b',t,y2,'r');
+title('input voltage');
+xlabel('s');
+ylabel('V');
+%task 2
+fig2=figure;
+figure(fig2);
+i1=(v1_amp/R)*(sin(f1*2*pi*t));
+i2=(v2_amp/R)*(sin(f2*2*pi*t));
+plot(t,i1,'g',t,i2,'r');
+title('output current');
+xlabel('s');
+ylabel('A');
+%task 3
+fig3=figure;
+figure(fig3);
+combined_input=y1+y2;
+combined_output=(y1+y2)/R;
+superposition_output=i1+i2;
+plot(t,combined_output,'g',t,superposition_output,'b');
+title('superposition output');
+xlabel('s');
+ylabel('A');
+%task 4 
+fig6=figure;
+figure(fig6);
+subplot(2,2,1);
+plot(t,i1,'r');
+title('I1');
+xlabel('s');
+ylabel('A');
+subplot(2,2,2);
+plot(t,i2,'r');
+title('I2');
+xlabel('s');
+ylabel('A');
+subplot(2,2,3);
+plot(t,combined_output,'r');
+title('combined output');
+xlabel('s');
+ylabel('A');
+subplot(2,2,4);
+plot(t,superposition_output,'r');
+title('superposition output');
+xlabel('s');
+ylabel('A');
+%task 5
+error1=max(abs(combined_output - superposition_output));
+fprintf('Maximum error in resistive circuit: %.2e mA\n', error1*1000);
+Is = 1e-12;
+Vt = 0.026;
+%task 6
+fig4=figure;
+figure(fig4);
+Idiode1 = Is*(exp(y1/Vt)-1);
+Idiode2 = Is*(exp(y2/Vt)-1);
+plot(t,Idiode1,'g',t,Idiode2,'r');
+title('diode currents');
+xlabel('s');
+ylabel('A');
+%task 7
+fig5=figure;
+figure(fig5);
+combined_output_diode = Is*(exp((y1+y2)/Vt)-1);
+superposition_output_diode = Idiode1 + Idiode2;
+plot(t,combined_output_diode,'g',t,superposition_output_diode,'r');
+xlabel('s');
+ylabel('A');
+%task 8
+fig7=figure;
+figure(fig7);
+subplot(2,2,1);
+plot(t,Idiode1,'r');
+title('I diode 1');
+xlabel('s');
+ylabel('A');
+subplot(2,2,2);
+plot(t,Idiode2,'r');
+title('I diode 2');
+xlabel('s');
+ylabel('A');
+subplot(2,2,3);
+plot(t,combined_output_diode,'r');
+title('combined output diode');
+xlabel('s');
+ylabel('A');
+subplot(2,2,4);
+plot(t,superposition_output_diode,'r');
+title('superposition output diode');
+xlabel('s');
+ylabel('A');
+%task 9
+error2 = max(abs(combined_output_diode - superposition_output_diode));
+fprintf('Maximum error in diode circuit: %.2e mA\n', error2*1000);

@@ -1,0 +1,26 @@
+fs = 1000;
+t = 0:1/fs:0.5;
+f1=50;
+f2=150;
+f3=300;
+x = sin(2*pi*f1*t) + sin(2*pi*f2*t) + sin(2*pi*f3*t);
+
+[b,a] = butter(4,[100 200]/(fs/2),"bandpass");
+y = filter(b, a, x);
+X = fftshift(fft(x));
+Y = fftshift(fft(y));
+[c,d] = butter(4, 0.1);
+z = filter(c,d,x);
+Z = fftshift(fft(x));
+W = fftshift(fft(z));
+f = (-fs/2:fs/length(x):fs/2-fs/length(x));
+figure;
+subplot(3,1,1);
+plot(f, abs(X));
+title('Original signal');
+subplot(3,1,2);
+plot(f, abs(Y));
+title('band-pass filtered signal');
+subplot(3,1,3);
+plot(f, abs(W));
+title('low-pass filtered signal');
